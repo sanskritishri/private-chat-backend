@@ -223,6 +223,29 @@ socket.on("stop_typing", (data) => {
     }
   });
 
+// CALL SIGNALING
+socket.on("call_user", data => {
+  const target = onlineUsers[data.to];
+  if (target) {
+    io.to(target).emit("incoming_call", {
+      from: socket.user.email
+    });
+  }
+});
+
+socket.on("call_answer", data => {
+  const target = onlineUsers[data.to];
+  if (target) {
+    io.to(target).emit("call_accepted");
+  }
+});
+
+socket.on("call_end", data => {
+  const target = onlineUsers[data.to];
+  if (target) {
+    io.to(target).emit("call_ended");
+  }
+});
 
   
   socket.on("seen", data => {
@@ -261,5 +284,6 @@ const PORT = process.env.PORT || 5001;
 server.listen(PORT, () => {
   console.log("Server running on port", PORT);
 });
+
 
 
