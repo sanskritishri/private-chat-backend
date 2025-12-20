@@ -247,6 +247,32 @@ socket.on("call_end", data => {
   }
 });
 
+
+  // WebRTC signaling
+socket.on("webrtc_offer", data => {
+  const target = onlineUsers[data.to];
+  if (target) {
+    io.to(target).emit("webrtc_offer", {
+      from: socket.user.email,
+      offer: data.offer
+    });
+  }
+});
+
+socket.on("webrtc_answer", data => {
+  const target = onlineUsers[data.to];
+  if (target) {
+    io.to(target).emit("webrtc_answer", data.answer);
+  }
+});
+
+socket.on("webrtc_ice", data => {
+  const target = onlineUsers[data.to];
+  if (target) {
+    io.to(target).emit("webrtc_ice", data.candidate);
+  }
+});
+
   
   socket.on("seen", data => {
   const target = onlineUsers[data.to];
@@ -284,6 +310,7 @@ const PORT = process.env.PORT || 5001;
 server.listen(PORT, () => {
   console.log("Server running on port", PORT);
 });
+
 
 
 
