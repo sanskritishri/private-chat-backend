@@ -183,6 +183,15 @@ io.on("connection", (socket) => {
   });
 
 
+socket.on("voice_message", data => {
+  const target = onlineUsers[data.to];
+  if (target) {
+    io.to(target).emit("voice_message", {
+      from: socket.user.email,
+      audio: data.audio
+    });
+  }
+});
 
   // TYPING START
 socket.on("typing", (data) => {
@@ -252,4 +261,5 @@ const PORT = process.env.PORT || 5001;
 server.listen(PORT, () => {
   console.log("Server running on port", PORT);
 });
+
 
